@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "anchroOS",
+  "version": "0.1",
+  "description": "turn your browser into an OS",
+  "icons": {
+    "16": "anchro.png",
+    "48": "anchro.png",
+    "128": "anchro.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "anchro.png",
+      "48": "anchro.png"
+    },
+    "default_title": "anchroOS"
+  },
+  "permissions": [
+    "geolocation"
+  ],
+  "host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://api.bigdatacloud.net/*"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  }
+}

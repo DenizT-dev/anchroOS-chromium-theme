@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>anchroOS</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        :root { --grid-size: 120px; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: white;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            font-size: 16px;
+            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('wallpaper.png') center/cover no-repeat fixed;
+            background-color: #111;
+        }
+
+
+        .main {
+            position: absolute;
+            inset: 0 0 64px 0; 
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+        }
+        #browserFrame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: transparent;
+        }
+
+
+        .taskbar {
+            position: fixed;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            background: rgba(10,10,10,0.35);
+            backdrop-filter: blur(8px) saturate(120%);
+            box-shadow: 0 -6px 24px rgba(0,0,0,0.45);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 18px;
+            z-index: 999;
+        }
+        .left-group { display:flex; align-items:center; gap:8px; min-width:0; flex:1; }
+        .pins { display:flex; gap:8px; align-items:center; min-width:0; overflow-x:auto; padding-bottom:2px; }
+
+        .btn {
+            width: 52px;
+            height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            color: #fff;
+            cursor: pointer;
+            transition: transform .12s ease, background .12s ease;
+            background: rgba(255,255,255,0.02);
+            flex: 0 0 auto;
+        }
+        .btn:hover { transform: translateY(-4px); background: rgba(255,255,255,0.04); }
+
+        .pin-icon {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.02);
+        }
+
+
+        .pin-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display:none; align-items:center; justify-content:center; z-index: 1100; }
+        .pin-modal { background: #16161a; padding: 18px; border-radius: 12px; width: 380px; max-width: calc(100% - 40px); color:#fff; box-shadow: 0 10px 40px rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.04); }
+        .pin-modal h3 { margin:0 0 12px 0; font-size:16px; }
+        .pin-row { display:flex; gap:12px; align-items:center; }
+        .pin-preview { width:56px; height:56px; border-radius:10px; background:rgba(255,255,255,0.02); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; }
+        .pin-form { flex:1; }
+        .pin-form label { display:block; font-size:13px; margin-top:6px; color:#cfcfe0; }
+        .pin-form input { width:100%; padding:10px 12px; margin-top:6px; border-radius:10px; border:1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02); color:#fff; }
+        .pin-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:12px; }
+        .btn-primary { background:#8b5cf6; color:#111; padding:8px 12px; border-radius:999px; border:none; cursor:pointer; }
+        .btn-ghost { background:transparent; border:1px solid rgba(255,255,255,0.08); color:#fff; padding:8px 12px; border-radius:999px; cursor:pointer; }
+        .custom-link { color:#b3a1ff; text-decoration:underline; cursor:pointer; font-size:13px; display:inline-block; margin-top:8px; }
+        .hidden-file { display:none; }
+
+
+        .pin-overlay {
+            position:fixed;
+            right:16px;
+            bottom:88px;
+            z-index:995;
+            display:flex;
+            flex-direction:column-reverse;
+            align-items:flex-end;
+            gap:6px;
+        }
+        .weather-controls { display:flex; flex:0 0 auto; }
+        .pin-toggle { padding:8px 10px; border-radius:8px; background: rgba(0,0,0,0.5); color:#fff; backdrop-filter: blur(6px); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+        .pin-toggle svg { width:18px; height:18px; }
+        .customize-toggle { margin:0; }
+        #customizeModalBackdrop { justify-content:flex-end; align-items:stretch; }
+        .customize-modal { width:min(420px,100%); max-width:100%; height:100%; max-height:100vh; margin-left:auto; overflow-y:auto; border-radius:16px 0 0 16px; animation:customizeSlideIn .2s ease-out; }
+        .customize-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+        .customize-header h3 { margin:0; }
+        .customize-close { width:36px; height:36px; border:0; border-radius:50%; background:rgba(255,255,255,.08); color:#fff; font-size:22px; cursor:pointer; }
+        @keyframes customizeSlideIn { from { transform:translateX(100%); } to { transform:translateX(0); } }
+        .customize-modal label { display:block; margin:14px 0 6px; color:#cfcfe0; font-size:13px; }
+        .wallpaper-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 12px; }
+        .wallpaper-tile { min-width:0; padding:0; border:0; background:transparent; color:#fff; font:inherit; text-align:center; cursor:pointer; }
+        .wallpaper-tile-image { position:relative; display:grid; place-items:center; width:100%; aspect-ratio:4/3; overflow:hidden; border:1px solid rgba(255,255,255,.14); border-radius:10px; background-color:rgba(255,255,255,.04); background-position:center; background-size:cover; background-repeat:no-repeat; transition:filter .15s ease; }
+        .wallpaper-tile:hover .wallpaper-tile-image { filter:brightness(.82); }
+        .wallpaper-tile[aria-pressed="true"] .wallpaper-tile-image { outline:3px solid #b597ff; outline-offset:1px; }
+        .wallpaper-tile-label { display:block; margin-top:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:14px; }
+        .wallpaper-add-image { border:2px dashed rgba(255,255,255,.42); background:rgba(255,255,255,.02); color:rgba(255,255,255,.55); font-size:32px; }
+        .wallpaper-main-image { background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('wallpaper.png'); }
+        .wallpaper-hint { margin:8px 0 0; color:#cfcfe0; font-size:12px; }
+        .wallpaper-context-menu { position:fixed; z-index:1200; display:none; min-width:120px; padding:5px; border:1px solid rgba(255,255,255,.12); border-radius:8px; background:#1b1b20; box-shadow:0 8px 24px rgba(0,0,0,.45); }
+        .wallpaper-context-menu button { width:100%; padding:8px 12px; border:0; border-radius:5px; background:transparent; color:#ff8b8b; text-align:left; cursor:pointer; }
+        .wallpaper-context-menu button:hover { background:rgba(255,255,255,.1); }
+        .theme-options { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+        .theme-option { min-height:58px; border:1px solid rgba(255,255,255,.16); border-radius:10px; color:#fff; cursor:pointer; }
+        .theme-option[aria-pressed="true"] { outline:2px solid #fff; outline-offset:2px; }
+        .theme-black { background:#171717; } .theme-white { background:#f0f0f0; color:#222; }
+        .theme-purple { background:#6d28d9; } .theme-pink { background:#db2777; } .theme-blue { background:#2563eb; }
+        body[data-theme="white"] { color:#222; }
+        body[data-theme="white"] .taskbar, body[data-theme="white"] .pin-tile, body[data-theme="white"] .weather-widget { background:rgba(255,255,255,.78); color:#222; border-color:rgba(0,0,0,.12); }
+        body[data-theme="white"] .weather-description, body[data-theme="white"] .dock-label { color:#333; }
+        body[data-theme="purple"] { --theme-accent:#8b5cf6; background-color:#25133d; }
+        body[data-theme="pink"] { --theme-accent:#ec4899; background-color:#45152f; }
+        body[data-theme="blue"] { --theme-accent:#3b82f6; background-color:#102744; }
+        body[data-theme="black"] { --theme-accent:#8b5cf6; background-color:#111; }
+        body[data-theme="purple"] .taskbar, body[data-theme="purple"] .pin-tile, body[data-theme="purple"] .weather-widget,
+        body[data-theme="pink"] .taskbar, body[data-theme="pink"] .pin-tile, body[data-theme="pink"] .weather-widget,
+        body[data-theme="blue"] .taskbar, body[data-theme="blue"] .pin-tile, body[data-theme="blue"] .weather-widget { background:color-mix(in srgb, var(--theme-accent) 18%, rgba(10,10,10,.72)); border-color:color-mix(in srgb, var(--theme-accent) 40%, transparent); }
+        body[data-theme="purple"] .search-form button, body[data-theme="purple"] .btn-primary, body[data-theme="purple"] .search-form input,
+        body[data-theme="pink"] .search-form button, body[data-theme="pink"] .btn-primary, body[data-theme="pink"] .search-form input,
+        body[data-theme="blue"] .search-form button, body[data-theme="blue"] .btn-primary, body[data-theme="blue"] .search-form input { background-color:var(--theme-accent); }
+        body[data-theme="white"] .search-form input { color:#222; background:rgba(255,255,255,.82); }
+        body[data-theme="white"] .search-form button { background:#444; }
+
+        @media (max-width:420px) {
+            .taskbar { padding:6px; }
+            .btn { width:44px; height:44px; }
+            .pin-modal { width: 92%; }
+            .customize-modal { width:100%; }
+        }
+
+        .main-content { position:fixed; inset:0 0 76px 0; }
+        .center-wrap { position:relative; width:100%; height:100%; padding:0; }
+        .search-form { position:absolute; z-index:2; top:34%; left:50%; transform:translate(-50%, -50%); display:flex; gap:8px; align-items:center; }
+        .search-form input[type="search"] { width:520px; max-width:70vw; padding:12px 14px; border-radius:28px; border:1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02); color:#fff; }
+        .search-form button { padding:10px 14px; border-radius:20px; border:none; background:#8b5cf6; color:#fff; cursor:pointer; }
+        .search-form select { margin-left:6px; padding:8px 10px; border-radius:8px; background: rgba(255,255,255,0.02); color:#fff; border:1px solid rgba(255,255,255,0.04); }
+
+        .pins-grid { display:block; position:absolute; inset:0; width:100%; height:100%; overflow:auto; background-image:none; }
+        .pin-tile { box-sizing:border-box; width: calc(var(--grid-size) - 16px); height: calc(var(--grid-size) - 16px); padding:4px; display:flex; flex-direction:column; gap:4px; align-items:center; justify-content:center; position:absolute; border-radius:10px; background: rgba(255,255,255,0.02); cursor:grab; text-align:center; transition: left .12s ease, top .12s ease, transform .12s ease; }
+        .pin-tile img { width:52px; height:52px; flex:0 0 auto; border-radius:10px; object-fit:contain; }
+        .pin-label { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; height:28px; max-width:100%; overflow:hidden; color:#eee; font-size:12px; line-height:14px; text-overflow:ellipsis; white-space:normal; }
+        .pins .dock-shortcut { width:64px; height:52px; padding:2px; flex-direction:column; gap:1px; background:transparent; }
+        .pins .dock-shortcut:hover { transform:translateY(-4px); background:rgba(255,255,255,0.06); }
+        .pins .dock-shortcut .pin-icon { width:26px; height:26px; }
+        .dock-label { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#eee; font-size:10px; line-height:12px; }
+        .power-icon { width:32px; height:32px; object-fit:contain; }
+        .weather-widget { margin-left:auto; display:flex; align-items:center; gap:8px; min-width:112px; padding:6px 10px; border:1px solid rgba(255,255,255,0.08); border-radius:12px; background:rgba(255,255,255,0.04); color:#fff; cursor:pointer; text-align:left; }
+        .dock-widgets { display:flex; align-items:center; gap:8px; margin-left:auto; flex:0 0 auto; }
+        .todo-widget { min-width:92px; padding:8px 10px; border:1px solid rgba(255,255,255,.08); border-radius:12px; background:rgba(255,255,255,.04); color:#fff; cursor:pointer; font:inherit; font-size:12px; }
+        .todo-panel { position:absolute; right:0; bottom:calc(100% + 10px); z-index:1100; width:360px; height:390px; max-height:min(70vh, 500px); display:flex; flex-direction:column; padding:12px; border:1px solid rgba(255,255,255,.1); border-radius:18px; background:rgba(18,18,20,.97); box-shadow:0 12px 32px rgba(0,0,0,.55); color:#fff; }
+        .todo-panel[hidden] { display:none; }
+        .todo-header { display:flex; align-items:center; gap:8px; }
+        .todo-tabs { display:flex; padding:4px; border-radius:22px; background:rgba(255,255,255,.09); }
+        .todo-tab { padding:5px 9px; border:0; border-radius:16px; background:transparent; color:#aaa; cursor:pointer; font:inherit; }
+        .todo-tab[aria-selected="true"] { background:rgba(255,255,255,.1); color:#fff; }
+        .todo-collapse { margin-left:auto; width:32px; height:32px; border:0; background:transparent; color:#fff; font-size:20px; cursor:pointer; }
+        .todo-list { flex:1; min-height:0; overflow:auto; margin:10px 0; padding:0; list-style:none; }
+        .todo-item { display:flex; align-items:center; gap:8px; padding:8px 4px; border-bottom:1px solid rgba(255,255,255,.07); }
+        .todo-item span { flex:1; overflow-wrap:anywhere; }
+        .todo-item.completed span { color:#888; text-decoration:line-through; }
+        .todo-item button { border:0; background:transparent; color:#aaa; cursor:pointer; }
+        .todo-empty { display:flex; flex:1; align-items:center; justify-content:center; color:#ddd; text-align:center; }
+        .todo-form { display:flex; gap:8px; border-top:1px solid rgba(255,255,255,.14); padding-top:10px; }
+        .todo-form input { flex:1; min-width:0; padding:8px; border:0; outline:none; background:transparent; color:#fff; font:inherit; }
+        .todo-form button { border:0; background:transparent; color:#bbb; font-size:24px; cursor:pointer; }
+        .calculator-widget { min-width:72px; padding:8px 10px; border:1px solid rgba(255,255,255,.08); border-radius:12px; background:rgba(255,255,255,.04); color:#fff; cursor:pointer; font:inherit; font-size:12px; }
+        .calculator-panel { position:absolute; right:0; bottom:calc(100% + 10px); z-index:1100; width:320px; padding:14px; border:1px solid rgba(255,255,255,.1); border-radius:18px; background:rgba(18,18,20,.97); box-shadow:0 12px 32px rgba(0,0,0,.55); color:#fff; }
+        .calculator-panel[hidden] { display:none; }
+        .calculator-header { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
+        .calculator-header strong { flex:1; }
+        .calculator-header button { min-width:34px; height:32px; border:0; border-radius:8px; background:rgba(255,255,255,.1); color:#fff; font-size:18px; cursor:pointer; }
+        .calculator-display { display:block; width:100%; margin-bottom:10px; padding:12px; overflow-x:auto; border:1px solid rgba(255,255,255,.1); border-radius:10px; background:rgba(255,255,255,.06); color:#fff; text-align:right; font-size:26px; white-space:nowrap; }
+        .calculator-keys { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
+        .calculator-key { min-height:44px; border:0; border-radius:9px; background:rgba(255,255,255,.1); color:#fff; font:inherit; font-size:17px; cursor:pointer; }
+        .calculator-key:hover, .calculator-header button:hover { background:rgba(255,255,255,.18); }
+        .calculator-key.operator, .calculator-key.equals { background:#7549ca; }
+        body[data-theme="white"] .calculator-panel { background:rgba(250,250,250,.98); color:#222; border-color:rgba(0,0,0,.15); }
+        body[data-theme="white"] .calculator-display, body[data-theme="white"] .calculator-key:not(.operator):not(.equals), body[data-theme="white"] .calculator-header button { color:#222; background:rgba(0,0,0,.08); }
+        body[data-theme="white"] .calculator-widget { background:rgba(255,255,255,.78); color:#222; border-color:rgba(0,0,0,.12); }
+        body[data-theme="white"] .todo-panel { background:rgba(250,250,250,.98); color:#222; border-color:rgba(0,0,0,.15); }
+        body[data-theme="white"] .todo-tab[aria-selected="true"] { color:#222; }
+        body[data-theme="white"] .todo-form input { color:#222; }
+        body[data-theme="white"] .todo-widget { background:rgba(255,255,255,.78); color:#222; border-color:rgba(0,0,0,.12); }
+        @media (max-width:520px) { .todo-panel { width:min(360px, calc(100vw - 24px)); right:-62px; } .todo-widget { min-width:0; padding:8px; } }
+        .weather-icon { font-size:24px; line-height:1; }
+        .weather-info { display:flex; flex-direction:column; gap:2px; }
+        .weather-temperature { font-size:15px; font-weight:600; line-height:16px; }
+        .weather-description { max-width:130px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#d5d5e0; font-size:10px; }
+        .weather-details { position:fixed; right:12px; bottom:88px; z-index:1100; width:280px; padding:14px; border:1px solid rgba(255,255,255,0.1); border-radius:14px; background:rgba(20,20,24,0.96); box-shadow:0 12px 32px rgba(0,0,0,0.55); color:#fff; }
+        .weather-details[hidden] { display:none; }
+        .weather-details-header { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+        .weather-details-header strong { font-size:14px; }
+        .weather-details-actions { display:flex; gap:4px; }
+        .weather-details-actions button { width:30px; height:30px; border:0; border-radius:8px; background:rgba(255,255,255,0.08); color:#fff; cursor:pointer; }
+        .weather-details-main { display:flex; align-items:center; gap:10px; margin:14px 0; }
+        .weather-details-main span { font-size:34px; }
+        .weather-details-main strong { font-size:28px; }
+        .weather-location { margin:0 0 12px; color:#d5d5e0; font-size:12px; overflow-wrap:anywhere; }
+        .weather-details-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .weather-detail-item { padding:8px; border-radius:8px; background:rgba(255,255,255,0.05); }
+        .weather-detail-item span { display:block; color:#bbb; font-size:11px; }
+        .weather-detail-item strong { font-size:13px; }
+        .weather-detail-status { display:block; margin-top:10px; color:#bbb; font-size:11px; }
+        .power-message { margin:0; color:#d5d5e0; font-size:14px; }
+        .shortcut-context-menu { position:fixed; z-index:1300; display:none; width:240px; padding:10px; border:1px solid rgba(255,255,255,0.12); border-radius:10px; background:rgba(20,20,24,0.96); box-shadow:0 12px 32px rgba(0,0,0,0.55); color:#fff; }
+        .shortcut-context-menu strong { display:block; margin:2px 4px 4px; font-size:14px; }
+        .shortcut-context-menu .menu-url { margin:0 4px 8px; color:#bdbdc8; font-size:11px; overflow-wrap:anywhere; }
+        .shortcut-context-menu button { display:block; width:100%; padding:8px; border:0; border-radius:6px; background:transparent; color:#fff; text-align:left; cursor:pointer; }
+        .shortcut-context-menu button:hover { background:rgba(255,255,255,0.1); }
+        .shortcut-context-menu button.remove-shortcut { color:#ff8b8b; }
+    </style>
+</head>
+<body>
+
+    <main class="main-content">
+        <div class="center-wrap">
+            <form id="searchForm" class="search-form" action="#">
+                <input id="searchInput" type="search" placeholder="Ara veya bir URL girin" aria-label="Arama" data-i18n-placeholder="app_search_placeholder" data-i18n-aria-label="app_search_aria" />
+                <button id="searchBtn" type="button" data-i18n="app_search_button">Ara</button>
+            </form>
+            <div class="pins-grid" id="mainPins"></div>
+        </div>
+
+    <div class="pin-modal-backdrop" id="customizeModalBackdrop" aria-hidden="true">
+        <div class="pin-modal customize-modal" role="dialog" aria-modal="true" aria-labelledby="customizeTitle">
+            <div class="customize-header">
+                <h3 id="customizeTitle" data-i18n="customize_title">Kişiselleştir</h3>
+                <button id="closeCustomize" type="button" class="customize-close" aria-label="Kişiselleştirme panelini kapat" data-i18n-aria-label="customize_close">&times;</button>
+            </div>
+            <label data-i18n="wallpaper_label">Duvar kâğıdı</label>
+            <div id="wallpaperGallery" class="wallpaper-gallery" aria-label="Duvar kâğıdı galerisi" data-i18n-aria-label="wallpaper_gallery_aria">
+                <button id="chooseWallpaper" class="wallpaper-tile" type="button" aria-label="Duvar kâğıdı ekle" data-i18n-aria-label="wallpaper_add_aria">
+                    <span class="wallpaper-tile-image wallpaper-add-image" aria-hidden="true">+</span>
+                    <span class="wallpaper-tile-label" data-i18n="wallpaper_add">Resim ekle</span>
+                </button>
+                <button id="defaultWallpaper" class="wallpaper-tile" type="button" data-wallpaper-id="default" aria-pressed="true">
+                    <span class="wallpaper-tile-image wallpaper-main-image" aria-hidden="true"></span>
+                    <span class="wallpaper-tile-label" data-i18n="wallpaper_default">Ana wallpaper</span>
+                </button>
+            </div>
+            <input id="wallpaperInput" class="hidden-file" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" />
+            <p class="wallpaper-hint" data-i18n="wallpaper_hint">Eklenen duvar kâğıdını seçmek için kutusuna, silmek için sağ tıklayın.</p>
+            <div id="wallpaperContextMenu" class="wallpaper-context-menu" role="menu" aria-hidden="true">
+                <button id="deleteWallpaper" type="button" role="menuitem" data-i18n="wallpaper_delete">Sil</button>
+            </div>
+            <label data-i18n="theme_label">Tema</label>
+            <div class="theme-options" role="group" aria-label="Tema seçimi" data-i18n-aria-label="theme_group_aria">
+                <button type="button" class="theme-option theme-black" data-theme-choice="black" aria-pressed="true" data-i18n="theme_black">Siyah</button>
+                <button type="button" class="theme-option theme-white" data-theme-choice="white" aria-pressed="false" data-i18n="theme_white">Beyaz</button>
+                <button type="button" class="theme-option theme-purple" data-theme-choice="purple" aria-pressed="false" data-i18n="theme_purple">Mor</button>
+                <button type="button" class="theme-option theme-pink" data-theme-choice="pink" aria-pressed="false" data-i18n="theme_pink">Pembe</button>
+                <button type="button" class="theme-option theme-blue" data-theme-choice="blue" aria-pressed="false" data-i18n="theme_blue">Mavi</button>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <div id="shortcutContextMenu" class="shortcut-context-menu" role="menu" aria-hidden="true">
+        <strong id="shortcutMenuTitle"></strong>
+        <div id="shortcutMenuUrl" class="menu-url"></div>
+        <button id="editShortcutName" type="button" role="menuitem" data-i18n="shortcut_edit_name">Adı düzenle</button>
+        <button id="editShortcutUrl" type="button" role="menuitem" data-i18n="shortcut_edit_url">URL'yi düzenle</button>
+        <button id="removeShortcut" class="remove-shortcut" type="button" role="menuitem" data-i18n="shortcut_remove">Kısayolu kaldır</button>
+    </div>
+    <div class="pin-modal-backdrop" id="powerConfirmBackdrop" aria-hidden="true">
+        <div class="pin-modal" role="dialog" aria-modal="true" aria-labelledby="powerConfirmTitle">
+            <h3 id="powerConfirmTitle" data-i18n="power_dialog_title">Tarayıcıyı kapatmak istiyor musunuz?</h3>
+            <p class="power-message" id="powerConfirmMessage" data-i18n="power_message_try">tarayıcıyı kapat</p>
+            <div class="pin-actions">
+                <button id="cancelPower" class="btn-ghost" data-i18n="action_cancel">Vazgeç</button>
+                <button id="confirmPower" class="btn-primary" data-i18n="action_close">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="pin-modal-backdrop" id="pinModalBackdrop" aria-hidden="true">
+        <div class="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+            <h3 id="pinModalTitle" data-i18n="pin_dialog_title">Yeni kısayol</h3>
+            <div class="pin-row">
+                <div class="pin-preview" id="pinPreview">+</div>
+                <div class="pin-form">
+                    <label for="pinTitle" data-i18n="pin_title_label">Başlık</label>
+                    <input id="pinTitle" placeholder="Başlık yazın" data-i18n-placeholder="pin_title_placeholder" />
+                    <label for="pinUrl" data-i18n="pin_url_label">Adres</label>
+                    <input id="pinUrl" placeholder="Adres yazın veya yapıştırın" data-i18n-placeholder="pin_url_placeholder" />
+                    <div>
+                        <span class="custom-link" id="useCustomImg" data-i18n="pin_custom_image">Özel resim kullan</span>
+                        <input type="file" id="customImgInput" accept="image/*" class="hidden-file" />
+                    </div>
+                </div>
+            </div>
+            <div class="pin-actions">
+                <button id="cancelPin" class="btn-ghost" data-i18n="action_cancel">Vazgeç</button>
+                <button id="savePin" class="btn-primary" data-i18n="action_add">Ekle</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="weatherDetails" class="weather-details" hidden aria-label="Hava durumu ayrıntıları" data-i18n-aria-label="weather_panel_aria">
+        <div class="weather-details-header">
+            <strong data-i18n="weather_title">Hava durumu</strong>
+            <div class="weather-details-actions">
+                <button id="refreshWeather" type="button" title="Yenile" aria-label="Yenile" data-i18n-title="weather_refresh" data-i18n-aria-label="weather_refresh">↻</button>
+                <button id="closeWeatherDetails" type="button" title="Kapat" aria-label="Kapat" data-i18n-title="weather_close" data-i18n-aria-label="weather_close">×</button>
+            </div>
+        </div>
+        <div class="weather-details-main">
+            <span id="weatherDetailIcon" aria-hidden="true">📍</span>
+            <strong id="weatherDetailTemperature">--°C</strong>
+            <span id="weatherDetailSummary" data-i18n="weather_waiting">Konum bekleniyor</span>
+        </div>
+        <p id="weatherLocation" class="weather-location" data-i18n="weather_waiting">Konum bekleniyor</p>
+        <div class="weather-details-grid">
+            <div class="weather-detail-item"><span data-i18n="weather_feels_like">Hissedilen</span><strong id="weatherFeelsLike">--°C</strong></div>
+            <div class="weather-detail-item"><span data-i18n="weather_humidity">Nem</span><strong id="weatherHumidity">--%</strong></div>
+            <div class="weather-detail-item"><span data-i18n="weather_wind">Rüzgâr</span><strong id="weatherWind">-- km/sa</strong></div>
+            <div class="weather-detail-item"><span data-i18n="weather_precipitation">Yağış</span><strong id="weatherPrecipitation">-- mm</strong></div>
+        </div>
+        <span id="weatherDetailStatus" class="weather-detail-status" data-i18n="weather_waiting">Konum bekleniyor</span>
+    </section>
+
+    <div class="taskbar" role="toolbar" aria-label="Görev çubuğu" data-i18n-aria-label="taskbar_aria">
+        <div class="left-group">
+            <div class="btn" id="startBtn" title="Tarayıcıyı kapat" aria-label="Tarayıcıyı kapat" data-i18n-title="action_close" data-i18n-aria-label="action_close">
+                <img class="power-icon" src="anchro.png" alt="" />
+            </div>
+            <div class="pins" id="pinsContainer" aria-live="polite"></div>
+        </div>
+        <div class="dock-widgets">
+            <div class="todo-container" style="position:relative">
+                <button id="todoWidget" class="todo-widget" type="button" aria-expanded="false" aria-controls="todoPanel" data-i18n="todo_widget">Yapılacaklar</button>
+                <section id="todoPanel" class="todo-panel" hidden aria-label="Yapılacaklar listesi" data-i18n-aria-label="todo_panel_aria">
+                    <header class="todo-header">
+                        <div class="todo-tabs" role="tablist" aria-label="Görev durumu" data-i18n-aria-label="todo_tabs_aria">
+                            <button class="todo-tab" id="todoActiveTab" type="button" role="tab" aria-selected="true" data-todo-view="active" data-i18n="todo_active_tab">Yapılacaklar</button>
+                            <button class="todo-tab" id="todoCompletedTab" type="button" role="tab" aria-selected="false" data-todo-view="completed" data-i18n="todo_completed_tab">Tamamlandı</button>
+                        </div>
+                        <button id="todoCollapse" class="todo-collapse" type="button" aria-label="Listeyi kapat" data-i18n-aria-label="todo_collapse_aria">−</button>
+                    </header>
+                    <ul id="todoList" class="todo-list"></ul>
+                    <form id="todoForm" class="todo-form">
+                        <button type="submit" aria-label="Görev ekle" data-i18n-aria-label="todo_add_aria">＋</button>
+                        <input id="todoInput" type="text" maxlength="160" placeholder="Yapılacak ekle..." aria-label="Yeni görev" data-i18n-placeholder="todo_input_placeholder" data-i18n-aria-label="todo_input_aria" />
+                    </form>
+                </section>
+            </div>
+            <div class="calculator-container" style="position:relative">
+                <button id="calculatorWidget" class="calculator-widget" type="button" aria-expanded="false" aria-controls="calculatorPanel" data-i18n="calculator_widget">Hesap</button>
+                <section id="calculatorPanel" class="calculator-panel" hidden aria-label="Hesap makinesi" data-i18n-aria-label="calculator_panel_aria">
+                    <div id="calculatorBasic" class="calculator-screen">
+                        <header class="calculator-header">
+                            <strong data-i18n="calculator_title">Hesap makinesi</strong>
+                            <button id="calculatorClose" type="button" aria-label="Kapat" data-i18n-aria-label="calculator_close">×</button>
+                        </header>
+                        <output id="calculatorDisplay" class="calculator-display" aria-live="polite">0</output>
+                        <div class="calculator-keys">
+                            <button class="calculator-key" data-calc-key="clear" aria-label="Temizle" data-i18n-aria-label="calculator_clear_aria">C</button>
+                            <button class="calculator-key" data-calc-key="backspace" aria-label="Son basamağı sil" data-i18n-aria-label="calculator_backspace_aria">⌫</button>
+                            <button class="calculator-key operator" data-calc-key="/" aria-label="Bölü" data-i18n-aria-label="calculator_divide_aria">÷</button>
+                            <button class="calculator-key operator" data-calc-key="*" aria-label="Çarpı" data-i18n-aria-label="calculator_multiply_aria">×</button>
+                            <button class="calculator-key" data-calc-key="7">7</button>
+                            <button class="calculator-key" data-calc-key="8">8</button>
+                            <button class="calculator-key" data-calc-key="9">9</button>
+                            <button class="calculator-key operator" data-calc-key="-">−</button>
+                            <button class="calculator-key" data-calc-key="4">4</button>
+                            <button class="calculator-key" data-calc-key="5">5</button>
+                            <button class="calculator-key" data-calc-key="6">6</button>
+                            <button class="calculator-key operator" data-calc-key="+" aria-label="Artı" data-i18n-aria-label="calculator_add_aria">+</button>
+                            <button class="calculator-key" data-calc-key="1">1</button>
+                            <button class="calculator-key" data-calc-key="2">2</button>
+                            <button class="calculator-key" data-calc-key="3">3</button>
+                            <button class="calculator-key equals" data-calc-key="equals" aria-label="Sonucu hesapla" data-i18n-aria-label="calculator_equals_aria">=</button>
+                            <button class="calculator-key" data-calc-key="0">0</button>
+                            <button class="calculator-key" data-calc-key="." aria-label="Ondalık ayırıcı" data-i18n-aria-label="calculator_decimal_aria">.</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <button id="weatherWidget" class="weather-widget" type="button" title="Hava durumu ayrıntılarını göster" aria-label="Hava durumu ayrıntılarını göster" data-i18n-title="weather_widget_title" data-i18n-aria-label="weather_widget_aria" aria-expanded="false" aria-controls="weatherDetails">
+                <span id="weatherIcon" class="weather-icon" aria-hidden="true">📍</span>
+                <span class="weather-info">
+                    <span id="weatherTemperature" class="weather-temperature">--°</span>
+                    <span id="weatherDescription" class="weather-description" data-i18n="weather_waiting">Konum bekleniyor</span>
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <div class="pin-overlay">
+        <button id="customizeToggle" class="pin-toggle customize-toggle" type="button" title="Kişiselleştir" aria-label="Kişiselleştir" data-i18n-title="customize_button_aria" data-i18n-aria-label="customize_button_aria" aria-expanded="false" aria-controls="customizeModalBackdrop">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m14 6 4 4M4 20l4.5-1 10.2-10.2a2.12 2.12 0 0 0-3-3L5.5 16 4 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="pinToggle" class="pin-toggle" title="URL sabitle" data-i18n-title="pin_button_title">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
