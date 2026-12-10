@@ -1,8 +1,17 @@
 const extensionI18nApi = globalThis.browser?.i18n || globalThis.chrome?.i18n;
 const browserUiLanguage = extensionI18nApi?.getUILanguage?.() || navigator.language || '';
-const appLocale = ['en', 'es', 'fr'].includes(browserUiLanguage.toLowerCase().split('-')[0])
-    ? browserUiLanguage.toLowerCase().split('-')[0]
-    : 'tr';
+const normalizedBrowserLocale = browserUiLanguage.toLowerCase().replace('_', '-');
+const browserLanguage = normalizedBrowserLocale.split('-')[0];
+const supportedLocales = [
+    'af', 'am', 'ar', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'en-GB', 'en-US',
+    'es', 'es-419', 'et', 'fa', 'fi', 'fil', 'fr', 'gu', 'he', 'hi', 'hr', 'hu',
+    'id', 'it', 'ja', 'kn', 'ko', 'lt', 'lv', 'ml', 'mr', 'ms', 'nb', 'nl', 'pl',
+    'pt-BR', 'pt-PT', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'sw', 'ta', 'te', 'th',
+    'tr', 'uk', 'ur', 'vi', 'zh-CN', 'zh-TW'
+];
+const appLocale = supportedLocales.find(locale => locale.toLowerCase() === normalizedBrowserLocale)
+    || ({ en: 'en-US', es: 'es', pt: 'pt-PT', zh: 'zh-CN' }[browserLanguage])
+    || (supportedLocales.includes(browserLanguage) ? browserLanguage : 'tr');
 let translatedMessages = {};
 
 function translate(key, fallback, substitutions) {
@@ -20,7 +29,7 @@ async function initializeTranslations() {
     document.documentElement.lang = appLocale;
     try {
         const runtime = globalThis.browser?.runtime || globalThis.chrome?.runtime;
-        const catalogUrl = runtime?.getURL(`messages.${appLocale}.json`);
+        const catalogUrl = runtime?.getURL(`languages/messages.${appLocale}.json`);
         if (!catalogUrl) return;
 
         const catalogResponse = await fetch(catalogUrl);
@@ -34,6 +43,7 @@ async function initializeTranslations() {
 
 function applyStaticTranslations() {
     document.documentElement.lang = appLocale;
+    document.documentElement.dir = ['ar', 'fa', 'he', 'ur'].includes(appLocale) ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-i18n]').forEach(element => {
         element.textContent = translate(element.dataset.i18n, element.textContent);
     });
