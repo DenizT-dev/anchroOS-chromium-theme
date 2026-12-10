@@ -15,7 +15,7 @@ It combines search, desktop shortcuts, a taskbar, weather, a task list, a calcul
 - **Customization:** Choose between five themes and upload PNG or JPG wallpapers.
 - **Localization:** English, Spanish, French, and Turkish interface translations.
 
-  ##Localization
+  ## Localization
   
 -multiple interface translations.
 
@@ -76,5 +76,5 @@ Contributions are welcome:
 4. Test the extension as an unpacked add-on.
 5. Open a pull request with a clear description and screenshots when relevant.
 
-**Beta
+## Beta
 its a new project, Please report bugs or translation errors.
