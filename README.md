@@ -17,7 +17,7 @@ It combines search, desktop shortcuts, a taskbar, weather, a task list, a calcul
 
   ## Localization
   
--multiple interface translations.
+- multiple interface translations.
 
 
 ## Installation for Chrome / Edge / Chromium-based browsers
@@ -77,4 +77,4 @@ Contributions are welcome:
 5. Open a pull request with a clear description and screenshots when relevant.
 
 ## Beta
-its a new project, Please report bugs or translation errors.
+- its a new project, Please report bugs or translation errors.
