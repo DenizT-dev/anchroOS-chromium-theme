@@ -1,0 +1,332 @@
+{
+  "extension_name": {
+    "message": "anchroOS"
+  },
+  "extension_description": {
+    "message": "накарайте браузъра си да прилича на операционна система"
+  },
+  "app_search_placeholder": {
+    "message": "Търсете или въведете URL адрес"
+  },
+  "app_search_aria": {
+    "message": "Търсене"
+  },
+  "app_search_button": {
+    "message": "Търси"
+  },
+  "customize_title": {
+    "message": "Персонализиране"
+  },
+  "customize_close": {
+    "message": "Затваряне на панела за персонализиране"
+  },
+  "wallpaper_label": {
+    "message": "Тапет"
+  },
+  "wallpaper_gallery_aria": {
+    "message": "Галерия с тапети"
+  },
+  "wallpaper_add_aria": {
+    "message": "Добавяне на тапет"
+  },
+  "wallpaper_add": {
+    "message": "В изображения"
+  },
+  "wallpaper_default": {
+    "message": "Основен тапет"
+  },
+  "wallpaper_uploaded": {
+    "message": "Качен тапет"
+  },
+  "wallpaper_hint": {
+    "message": "Щракнете върху квадратчето, за да изберете добавения тапет, или щракнете с десния бутон, за да го изтриете."
+  },
+  "wallpaper_delete": {
+    "message": "Изтриване"
+  },
+  "theme_label": {
+    "message": "Тема"
+  },
+  "theme_group_aria": {
+    "message": "Избор на тема"
+  },
+  "theme_black": {
+    "message": "Черно"
+  },
+  "theme_white": {
+    "message": "Бяло"
+  },
+  "theme_purple": {
+    "message": "Лилаво"
+  },
+  "theme_pink": {
+    "message": "Розово"
+  },
+  "theme_blue": {
+    "message": "Синьо"
+  },
+  "shortcut_edit_name": {
+    "message": "Редактиране на име"
+  },
+  "shortcut_edit_url": {
+    "message": "Редактиране на URL адрес"
+  },
+  "shortcut_remove": {
+    "message": "Премахване на пряк път"
+  },
+  "power_dialog_title": {
+    "message": "Искате ли да затворите браузъра?"
+  },
+  "power_message_try": {
+    "message": "Затваряне на браузъра"
+  },
+  "action_cancel": {
+    "message": "Отказ"
+  },
+  "action_close": {
+    "message": "Затваряне"
+  },
+  "action_add": {
+    "message": "Добавяне"
+  },
+  "pin_dialog_title": {
+    "message": "Нов пряк път"
+  },
+  "pin_title_label": {
+    "message": "Заглавие"
+  },
+  "pin_title_placeholder": {
+    "message": "Въведете заглавие"
+  },
+  "pin_url_label": {
+    "message": "Адрес"
+  },
+  "pin_url_placeholder": {
+    "message": "Въведете или поставете адрес"
+  },
+  "pin_custom_image": {
+    "message": "Използване на персонализирано изображение"
+  },
+  "weather_panel_aria": {
+    "message": "Подробности за времето"
+  },
+  "weather_title": {
+    "message": "Времето"
+  },
+  "weather_refresh": {
+    "message": "Обновяване"
+  },
+  "weather_close": {
+    "message": "Затваряне"
+  },
+  "weather_waiting": {
+    "message": "Изчаква се местоположение"
+  },
+  "weather_widget_title": {
+    "message": "Показване на подробности за времето"
+  },
+  "weather_widget_aria": {
+    "message": "Показване на подробности за времето"
+  },
+  "weather_feels_like": {
+    "message": "Усеща се като"
+  },
+  "weather_humidity": {
+    "message": "Влажност"
+  },
+  "weather_wind": {
+    "message": "Вятър"
+  },
+  "weather_precipitation": {
+    "message": "Валежи"
+  },
+  "taskbar_aria": {
+    "message": "Таскбар"
+  },
+  "todo_widget": {
+    "message": "Задачи"
+  },
+  "todo_panel_aria": {
+    "message": "Списък със задачи"
+  },
+  "todo_tabs_aria": {
+    "message": "Статус на задачата"
+  },
+  "todo_active_tab": {
+    "message": "Задачи"
+  },
+  "todo_completed_tab": {
+    "message": "Завършено"
+  },
+  "todo_collapse_aria": {
+    "message": "Затваряне на списъка"
+  },
+  "todo_add_aria": {
+    "message": "Добавяне на задача"
+  },
+  "todo_input_placeholder": {
+    "message": "Добавяне на задача..."
+  },
+  "todo_input_aria": {
+    "message": "Нова задача"
+  },
+  "calculator_widget": {
+    "message": "Изчисление"
+  },
+  "calculator_panel_aria": {
+    "message": "Калкулатор"
+  },
+  "calculator_title": {
+    "message": "Калкулатор"
+  },
+  "calculator_close": {
+    "message": "Затваряне"
+  },
+  "calculator_clear_aria": {
+    "message": "Изчистване"
+  },
+  "calculator_backspace_aria": {
+    "message": "Изтриване на последната цифра"
+  },
+  "calculator_divide_aria": {
+    "message": "Делено на"
+  },
+  "calculator_multiply_aria": {
+    "message": "Умножено по"
+  },
+  "calculator_subtract_aria": {
+    "message": "Минус"
+  },
+  "calculator_add_aria": {
+    "message": "Плюс"
+  },
+  "calculator_equals_aria": {
+    "message": "Изчисляване на резултата"
+  },
+  "calculator_decimal_aria": {
+    "message": "Десетичен разделител"
+  },
+  "customize_button_aria": {
+    "message": "Персонализиране"
+  },
+  "pin_button_title": {
+    "message": "Фиксиране на URL адрес"
+  },
+  "todo_empty_completed": {
+    "message": "Няма изпълнени задачи."
+  },
+  "todo_empty_active": {
+    "message": "Въведете задача"
+  },
+  "todo_move_to_active": {
+    "message": "Преместете задачата в „За изпълнение“"
+  },
+  "todo_mark_complete": {
+    "message": "Маркирайте задачата като изпълнена"
+  },
+  "todo_delete": {
+    "message": "Изтрийте задачата"
+  },
+  "calculator_error": {
+    "message": "Грешка"
+  },
+  "calculator_invalid_operation": {
+    "message": "Невалидна операция"
+  },
+  "calculator_invalid_number": {
+    "message": "Невалидно число"
+  },
+  "calculator_division_zero": {
+    "message": "Не може да се дели на нула"
+  },
+  "weather_clear": {
+    "message": "Ясно"
+  },
+  "weather_mostly_clear": {
+    "message": "Малко облачно"
+  },
+  "weather_partly_cloudy": {
+    "message": "Преобладаващо облачно"
+  },
+  "weather_cloudy": {
+    "message": "Облачно"
+  },
+  "weather_fog": {
+    "message": "Мъгливо"
+  },
+  "weather_drizzle": {
+    "message": "Превалява"
+  },
+  "weather_rain": {
+    "message": "Дъждовно"
+  },
+  "weather_snow": {
+    "message": "Сняг"
+  },
+  "weather_storm": {
+    "message": "Бурно"
+  },
+  "weather_fallback": {
+    "message": "Време"
+  },
+  "weather_location_unsupported": {
+    "message": "Местоположението не се поддържа"
+  },
+  "weather_location_searching": {
+    "message": "Търсене на местоположение"
+  },
+  "weather_location_waiting": {
+    "message": "Ще се покаже след получаване на местоположението"
+  },
+  "weather_received": {
+    "message": "Времето е получено"
+  },
+  "weather_unavailable": {
+    "message": "Времето не е получено"
+  },
+  "weather_failed": {
+    "message": "Данните за времето не са получени"
+  },
+  "weather_location_permission": {
+    "message": "Изисква се разрешение за местоположение"
+  },
+  "weather_location_failed": {
+    "message": "Местоположението не е получено"
+  },
+  "shortcut_name_prompt": {
+    "message": "Име на пряк път:"
+  },
+  "shortcut_url_prompt": {
+    "message": "URL адрес на пряк път:"
+  },
+  "invalid_url": {
+    "message": "Въведете валиден URL адрес"
+  },
+  "duplicate_url": {
+    "message": "Този URL адрес вече е добавен като пряк път"
+  },
+  "shortcut_already_added": {
+    "message": "Вече е закачен"
+  },
+  "wallpaper_select_failed": {
+    "message": "Неуспешно избиране на тапет."
+  },
+  "wallpaper_file_type_error": {
+    "message": "Моля, изберете изображение във формат PNG или JPG."
+  },
+  "wallpaper_save_failed": {
+    "message": "Тапетът не можа да бъде запазен."
+  },
+  "wallpaper_delete_failed": {
+    "message": "Тапетът не можа да бъде премахнат."
+  },
+  "power_closing": {
+    "message": "Браузърът се затваря…"
+  },
+  "power_close_blocked": {
+    "message": "Браузърът не позволи автоматичното затваряне на този раздел."
+  },
+  "power_done": {
+    "message": "OK"
+  }
+}

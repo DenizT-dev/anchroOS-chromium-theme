@@ -1,0 +1,332 @@
+{
+  "extension_name": {
+    "message": "anchroOS"
+  },
+  "extension_description": {
+    "message": "verklein jou blaaier na 'n bedryfstelsel"
+  },
+  "app_search_placeholder": {
+    "message": "Soek of voer 'n URL in"
+  },
+  "app_search_aria": {
+    "message": "Soek"
+  },
+  "app_search_button": {
+    "message": "Soek"
+  },
+  "customize_title": {
+    "message": "Persoonlik maak"
+  },
+  "customize_close": {
+    "message": "Sluit die verpersoonlikingspaneel"
+  },
+  "wallpaper_label": {
+    "message": "Muurpapier"
+  },
+  "wallpaper_gallery_aria": {
+    "message": "Galery van muurpapier"
+  },
+  "wallpaper_add_aria": {
+    "message": "Voeg muurpapier by"
+  },
+  "wallpaper_add": {
+    "message": "In voer Beeld..."
+  },
+  "wallpaper_default": {
+    "message": "Hoofagtergrond"
+  },
+  "wallpaper_uploaded": {
+    "message": "Opgelaaide agtergrond"
+  },
+  "wallpaper_hint": {
+    "message": "Klik op die blokkie om die bygevoegde agtergrond te kies, of klik met die regtermuisknop om dit te verwyder."
+  },
+  "wallpaper_delete": {
+    "message": "Verwyder"
+  },
+  "theme_label": {
+    "message": "Tema"
+  },
+  "theme_group_aria": {
+    "message": "Temakeuse"
+  },
+  "theme_black": {
+    "message": "Swart"
+  },
+  "theme_white": {
+    "message": "Wit"
+  },
+  "theme_purple": {
+    "message": "Pers"
+  },
+  "theme_pink": {
+    "message": "Pienk"
+  },
+  "theme_blue": {
+    "message": "Blou"
+  },
+  "shortcut_edit_name": {
+    "message": "Wysig naam"
+  },
+  "shortcut_edit_url": {
+    "message": "Wysig URL"
+  },
+  "shortcut_remove": {
+    "message": "Verwyder kortpad"
+  },
+  "power_dialog_title": {
+    "message": "Wil u die blaaier sluit?"
+  },
+  "power_message_try": {
+    "message": "Sluit die blaaier"
+  },
+  "action_cancel": {
+    "message": "Kanselleer"
+  },
+  "action_close": {
+    "message": "Sluit"
+  },
+  "action_add": {
+    "message": "Voeg by"
+  },
+  "pin_dialog_title": {
+    "message": "Nuwe kortpad"
+  },
+  "pin_title_label": {
+    "message": "Titel"
+  },
+  "pin_title_placeholder": {
+    "message": "Tik titel"
+  },
+  "pin_url_label": {
+    "message": "Adres"
+  },
+  "pin_url_placeholder": {
+    "message": "Tik of plak adres"
+  },
+  "pin_custom_image": {
+    "message": "Gebruik persoonlike prent"
+  },
+  "weather_panel_aria": {
+    "message": "Weerbesonderhede"
+  },
+  "weather_title": {
+    "message": "Weer"
+  },
+  "weather_refresh": {
+    "message": "Verfris"
+  },
+  "weather_close": {
+    "message": "Sluit"
+  },
+  "weather_waiting": {
+    "message": "Ligging word verwag"
+  },
+  "weather_widget_title": {
+    "message": "Wys weerbesonderhede"
+  },
+  "weather_widget_aria": {
+    "message": "Wys weerbesonderhede"
+  },
+  "weather_feels_like": {
+    "message": "Gevoelstemperatuur"
+  },
+  "weather_humidity": {
+    "message": "Vog"
+  },
+  "weather_wind": {
+    "message": "Wind"
+  },
+  "weather_precipitation": {
+    "message": "Reën"
+  },
+  "taskbar_aria": {
+    "message": "Taakbalk"
+  },
+  "todo_widget": {
+    "message": "Take"
+  },
+  "todo_panel_aria": {
+    "message": "Taaklys"
+  },
+  "todo_tabs_aria": {
+    "message": "Taakstatus"
+  },
+  "todo_active_tab": {
+    "message": "Take"
+  },
+  "todo_completed_tab": {
+    "message": "Voltooi"
+  },
+  "todo_collapse_aria": {
+    "message": "Sluit lys"
+  },
+  "todo_add_aria": {
+    "message": "Voeg taak by"
+  },
+  "todo_input_placeholder": {
+    "message": "Voeg taak by..."
+  },
+  "todo_input_aria": {
+    "message": "Nuwe taak"
+  },
+  "calculator_widget": {
+    "message": "Berekening"
+  },
+  "calculator_panel_aria": {
+    "message": "Sakrekenaar"
+  },
+  "calculator_title": {
+    "message": "Sakrekenaar"
+  },
+  "calculator_close": {
+    "message": "Sluit"
+  },
+  "calculator_clear_aria": {
+    "message": "Wis uit"
+  },
+  "calculator_backspace_aria": {
+    "message": "Verwyder laaste syfer"
+  },
+  "calculator_divide_aria": {
+    "message": "Deel"
+  },
+  "calculator_multiply_aria": {
+    "message": "Vermenigvuldig"
+  },
+  "calculator_subtract_aria": {
+    "message": "Minus"
+  },
+  "calculator_add_aria": {
+    "message": "Plus"
+  },
+  "calculator_equals_aria": {
+    "message": "Bereken resultaat"
+  },
+  "calculator_decimal_aria": {
+    "message": "Desimale skeidingsteken"
+  },
+  "customize_button_aria": {
+    "message": "Personaliseer"
+  },
+  "pin_button_title": {
+    "message": "Stel URL vas"
+  },
+  "todo_empty_completed": {
+    "message": "Geen voltooide take nie."
+  },
+  "todo_empty_active": {
+    "message": "Voer taak in"
+  },
+  "todo_move_to_active": {
+    "message": "Verskuif taak na \"Om te doen\""
+  },
+  "todo_mark_complete": {
+    "message": "Merk taak as voltooi"
+  },
+  "todo_delete": {
+    "message": "Skrap taak"
+  },
+  "calculator_error": {
+    "message": "Fout"
+  },
+  "calculator_invalid_operation": {
+    "message": "Ongeldige bewerking"
+  },
+  "calculator_invalid_number": {
+    "message": "Ongeldige getal"
+  },
+  "calculator_division_zero": {
+    "message": "Kan nie deur nul gedeel word nie"
+  },
+  "weather_clear": {
+    "message": "Helder"
+  },
+  "weather_mostly_clear": {
+    "message": "Gedeeltelik bewolk"
+  },
+  "weather_partly_cloudy": {
+    "message": "Deels bewolk"
+  },
+  "weather_cloudy": {
+    "message": "Bewolk"
+  },
+  "weather_fog": {
+    "message": "Mistig"
+  },
+  "weather_drizzle": {
+    "message": "Drup"
+  },
+  "weather_rain": {
+    "message": "Reënerig"
+  },
+  "weather_snow": {
+    "message": "Sneeu"
+  },
+  "weather_storm": {
+    "message": "Stormagtig"
+  },
+  "weather_fallback": {
+    "message": "Weer"
+  },
+  "weather_location_unsupported": {
+    "message": "Ligging word nie ondersteun nie"
+  },
+  "weather_location_searching": {
+    "message": "Besig om ligging te soek"
+  },
+  "weather_location_waiting": {
+    "message": "Sal vertoon word nadat ligging verkry is"
+  },
+  "weather_received": {
+    "message": "Weerdata is verkry"
+  },
+  "weather_unavailable": {
+    "message": "Kon nie weerdata verkry nie"
+  },
+  "weather_failed": {
+    "message": "Kon nie lugdata verkry nie"
+  },
+  "weather_location_permission": {
+    "message": "Liggingtoestemming vereis"
+  },
+  "weather_location_failed": {
+    "message": "Kon nie ligging verkry nie"
+  },
+  "shortcut_name_prompt": {
+    "message": "Kortpadnaam:"
+  },
+  "shortcut_url_prompt": {
+    "message": "Kortpad-URL:"
+  },
+  "invalid_url": {
+    "message": "Voer 'n geldige URL in"
+  },
+  "duplicate_url": {
+    "message": "Hierdie URL is reeds as 'n kortpad bygevoeg"
+  },
+  "shortcut_already_added": {
+    "message": "Reeds vasgemaak"
+  },
+  "wallpaper_select_failed": {
+    "message": "Agtergrond kon nie gekies word nie."
+  },
+  "wallpaper_file_type_error": {
+    "message": "Kies asseblief 'n beeld in PNG- of JPG-formaat."
+  },
+  "wallpaper_save_failed": {
+    "message": "Die agtergrond kon nie gestoor word nie."
+  },
+  "wallpaper_delete_failed": {
+    "message": "Die agtergrond kon nie verwyder word nie."
+  },
+  "power_closing": {
+    "message": "Blaaier word gesluit…"
+  },
+  "power_close_blocked": {
+    "message": "Die blaaier het nie toegelaat dat hierdie oortjie outomaties gesluit word nie."
+  },
+  "power_done": {
+    "message": "Regso"
+  }
+}

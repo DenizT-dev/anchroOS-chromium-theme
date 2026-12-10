@@ -1,0 +1,332 @@
+{
+  "extension_name": {
+    "message": "anchroOS اجعل متصفح"
+  },
+  "extension_description": {
+    "message": "الخاص بك يشبه نظام التشغيل"
+  },
+  "app_search_placeholder": {
+    "message": "ابحث أو أدخل عنوان URL"
+  },
+  "app_search_aria": {
+    "message": "بحث"
+  },
+  "app_search_button": {
+    "message": "بحث"
+  },
+  "customize_title": {
+    "message": "تخصيص"
+  },
+  "customize_close": {
+    "message": "إغلاق لوحة التخصيص"
+  },
+  "wallpaper_label": {
+    "message": "خلفية"
+  },
+  "wallpaper_gallery_aria": {
+    "message": "معرض الخلفيات"
+  },
+  "wallpaper_add_aria": {
+    "message": "إضافة خلفية"
+  },
+  "wallpaper_add": {
+    "message": "إضافة صورة"
+  },
+  "wallpaper_default": {
+    "message": "خلفية الشاشة الرئيسية"
+  },
+  "wallpaper_uploaded": {
+    "message": "خلفية الشاشة التي تم تحميلها"
+  },
+  "wallpaper_hint": {
+    "message": "انقر على المربع لتحديد خلفية الشاشة التي تم إضافتها، وانقر بزر الماوس الأيمن لحذفها."
+  },
+  "wallpaper_delete": {
+    "message": "حذف"
+  },
+  "theme_label": {
+    "message": "سمة"
+  },
+  "theme_group_aria": {
+    "message": "اختيار السمة"
+  },
+  "theme_black": {
+    "message": "أسود"
+  },
+  "theme_white": {
+    "message": "أبيض"
+  },
+  "theme_purple": {
+    "message": "بنفسجي"
+  },
+  "theme_pink": {
+    "message": "وردي"
+  },
+  "theme_blue": {
+    "message": "أزرق"
+  },
+  "shortcut_edit_name": {
+    "message": "تعديل الاسم"
+  },
+  "shortcut_edit_url": {
+    "message": "تعديل عنوان URL"
+  },
+  "shortcut_remove": {
+    "message": "إزالة الاختصار"
+  },
+  "power_dialog_title": {
+    "message": "هل تريد إغلاق المتصفح؟"
+  },
+  "power_message_try": {
+    "message": "إغلاق المتصفح"
+  },
+  "action_cancel": {
+    "message": "إلغاء"
+  },
+  "action_close": {
+    "message": "إغلاق"
+  },
+  "action_add": {
+    "message": "إضافة"
+  },
+  "pin_dialog_title": {
+    "message": "اختصار جديد"
+  },
+  "pin_title_label": {
+    "message": "العنوان"
+  },
+  "pin_title_placeholder": {
+    "message": "اكتب العنوان"
+  },
+  "pin_url_label": {
+    "message": "العنوان"
+  },
+  "pin_url_placeholder": {
+    "message": "اكتب أو الصق العنوان"
+  },
+  "pin_custom_image": {
+    "message": "استخدام صورة مخصصة"
+  },
+  "weather_panel_aria": {
+    "message": "تفاصيل الطقس"
+  },
+  "weather_title": {
+    "message": "الطقس"
+  },
+  "weather_refresh": {
+    "message": "تحديث"
+  },
+  "weather_close": {
+    "message": "إغلاق"
+  },
+  "weather_waiting": {
+    "message": "في انتظار الموقع"
+  },
+  "weather_widget_title": {
+    "message": "عرض تفاصيل الطقس"
+  },
+  "weather_widget_aria": {
+    "message": "عرض تفاصيل الطقس"
+  },
+  "weather_feels_like": {
+    "message": "درجة الحرارة المُشعرة"
+  },
+  "weather_humidity": {
+    "message": "الرطوبة"
+  },
+  "weather_wind": {
+    "message": "الرياح"
+  },
+  "weather_precipitation": {
+    "message": "هطول الأمطار"
+  },
+  "taskbar_aria": {
+    "message": "شريط المهام"
+  },
+  "todo_widget": {
+    "message": "المهام"
+  },
+  "todo_panel_aria": {
+    "message": "قائمة المهام"
+  },
+  "todo_tabs_aria": {
+    "message": "حالة المهمة"
+  },
+  "todo_active_tab": {
+    "message": "المهام"
+  },
+  "todo_completed_tab": {
+    "message": "مكتمل"
+  },
+  "todo_collapse_aria": {
+    "message": "إغلاق القائمة"
+  },
+  "todo_add_aria": {
+    "message": "إضافة مهمة"
+  },
+  "todo_input_placeholder": {
+    "message": "إضافة مهمة..."
+  },
+  "todo_input_aria": {
+    "message": "مهمة جديدة"
+  },
+  "calculator_widget": {
+    "message": "حساب"
+  },
+  "calculator_panel_aria": {
+    "message": "آلة حاسبة"
+  },
+  "calculator_title": {
+    "message": "آلة حاسبة"
+  },
+  "calculator_close": {
+    "message": "إغلاق"
+  },
+  "calculator_clear_aria": {
+    "message": "مسح"
+  },
+  "calculator_backspace_aria": {
+    "message": "حذف آخر رقم"
+  },
+  "calculator_divide_aria": {
+    "message": "قسمة"
+  },
+  "calculator_multiply_aria": {
+    "message": "ضرب"
+  },
+  "calculator_subtract_aria": {
+    "message": "ناقص"
+  },
+  "calculator_add_aria": {
+    "message": "زائد"
+  },
+  "calculator_equals_aria": {
+    "message": "حساب النتيجة"
+  },
+  "calculator_decimal_aria": {
+    "message": "فاصل عشري"
+  },
+  "customize_button_aria": {
+    "message": "تخصيص"
+  },
+  "pin_button_title": {
+    "message": "تثبيت عنوان URL"
+  },
+  "todo_empty_completed": {
+    "message": "لا توجد مهام مكتملة."
+  },
+  "todo_empty_active": {
+    "message": "أدخل مهمة"
+  },
+  "todo_move_to_active": {
+    "message": "انقل المهمة إلى قائمة المهام المراد تنفيذها"
+  },
+  "todo_mark_complete": {
+    "message": "ضع علامة على المهمة على أنها مكتملة"
+  },
+  "todo_delete": {
+    "message": "احذف المهمة"
+  },
+  "calculator_error": {
+    "message": "خطأ"
+  },
+  "calculator_invalid_operation": {
+    "message": "عملية غير صالحة"
+  },
+  "calculator_invalid_number": {
+    "message": "رقم غير صالح"
+  },
+  "calculator_division_zero": {
+    "message": "لا يمكن القسمة على صفر"
+  },
+  "weather_clear": {
+    "message": "صافٍ"
+  },
+  "weather_mostly_clear": {
+    "message": "غائم جزئيًا"
+  },
+  "weather_partly_cloudy": {
+    "message": "غائم بشكل متقطع"
+  },
+  "weather_cloudy": {
+    "message": "غائم"
+  },
+  "weather_fog": {
+    "message": "ضبابي"
+  },
+  "weather_drizzle": {
+    "message": "ينهمر"
+  },
+  "weather_rain": {
+    "message": "ماطر"
+  },
+  "weather_snow": {
+    "message": "ماثل"
+  },
+  "weather_storm": {
+    "message": "عاصف"
+  },
+  "weather_fallback": {
+    "message": "حالة الطقس"
+  },
+  "weather_location_unsupported": {
+    "message": "الموقع غير مدعوم"
+  },
+  "weather_location_searching": {
+    "message": "جارٍ البحث عن الموقع"
+  },
+  "weather_location_waiting": {
+    "message": "سيتم عرضه بعد الحصول على الموقع"
+  },
+  "weather_received": {
+    "message": "تم الحصول على حالة الطقس"
+  },
+  "weather_unavailable": {
+    "message": "تعذّر الحصول على حالة الطقس"
+  },
+  "weather_failed": {
+    "message": "تعذّر الحصول على بيانات الطقس"
+  },
+  "weather_location_permission": {
+    "message": "إذن الموقع مطلوب"
+  },
+  "weather_location_failed": {
+    "message": "تعذّر الحصول على الموقع"
+  },
+  "shortcut_name_prompt": {
+    "message": "اسم الاختصار:"
+  },
+  "shortcut_url_prompt": {
+    "message": "عنوان URL للاختصار:"
+  },
+  "invalid_url": {
+    "message": "أدخل عنوان URL صالحًا"
+  },
+  "duplicate_url": {
+    "message": "تمت إضافة عنوان URL هذا بالفعل كمختصر"
+  },
+  "shortcut_already_added": {
+    "message": "مثبت بالفعل"
+  },
+  "wallpaper_select_failed": {
+    "message": "تعذّر تحديد الخلفية."
+  },
+  "wallpaper_file_type_error": {
+    "message": "يرجى اختيار صورة بتنسيق PNG أو JPG."
+  },
+  "wallpaper_save_failed": {
+    "message": "تعذّر حفظ الخلفية."
+  },
+  "wallpaper_delete_failed": {
+    "message": "تعذرت إزالة الخلفية."
+  },
+  "power_closing": {
+    "message": "جارٍ إغلاق المتصفح..."
+  },
+  "power_close_blocked": {
+    "message": "لم يسمح المتصفح بإغلاق علامة التبويب هذه تلقائيًا."
+  },
+  "power_done": {
+    "message": "حسنًا"
+  }
+}

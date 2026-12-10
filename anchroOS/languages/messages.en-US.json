@@ -1,0 +1,332 @@
+{
+  "extension_name": {
+    "message": "anchroOS"
+  },
+  "extension_description": {
+    "message": "Turn your browser into an operating system."
+  },
+  "app_search_placeholder": {
+    "message": "Search or enter a URL"
+  },
+  "app_search_aria": {
+    "message": "Search"
+  },
+  "app_search_button": {
+    "message": "Search"
+  },
+  "customize_title": {
+    "message": "Customize"
+  },
+  "customize_close": {
+    "message": "Close customization panel"
+  },
+  "wallpaper_label": {
+    "message": "Wallpaper"
+  },
+  "wallpaper_gallery_aria": {
+    "message": "Wallpaper gallery"
+  },
+  "wallpaper_add_aria": {
+    "message": "Add wallpaper"
+  },
+  "wallpaper_add": {
+    "message": "Add image"
+  },
+  "wallpaper_default": {
+    "message": "Default wallpaper"
+  },
+  "wallpaper_uploaded": {
+    "message": "Uploaded wallpaper"
+  },
+  "wallpaper_hint": {
+    "message": "Click a wallpaper tile to select it, or right-click it to delete it."
+  },
+  "wallpaper_delete": {
+    "message": "Delete"
+  },
+  "theme_label": {
+    "message": "Theme"
+  },
+  "theme_group_aria": {
+    "message": "Theme selection"
+  },
+  "theme_black": {
+    "message": "Black"
+  },
+  "theme_white": {
+    "message": "White"
+  },
+  "theme_purple": {
+    "message": "Purple"
+  },
+  "theme_pink": {
+    "message": "Pink"
+  },
+  "theme_blue": {
+    "message": "Blue"
+  },
+  "shortcut_edit_name": {
+    "message": "Edit name"
+  },
+  "shortcut_edit_url": {
+    "message": "Edit URL"
+  },
+  "shortcut_remove": {
+    "message": "Remove shortcut"
+  },
+  "power_dialog_title": {
+    "message": "Do you want to close the browser?"
+  },
+  "power_message_try": {
+    "message": "close the browser."
+  },
+  "action_cancel": {
+    "message": "Cancel"
+  },
+  "action_close": {
+    "message": "Close"
+  },
+  "action_add": {
+    "message": "Add"
+  },
+  "pin_dialog_title": {
+    "message": "New shortcut"
+  },
+  "pin_title_label": {
+    "message": "Title"
+  },
+  "pin_title_placeholder": {
+    "message": "Enter a title"
+  },
+  "pin_url_label": {
+    "message": "Address"
+  },
+  "pin_url_placeholder": {
+    "message": "Enter or paste an address"
+  },
+  "pin_custom_image": {
+    "message": "Use a custom image"
+  },
+  "weather_panel_aria": {
+    "message": "Weather details"
+  },
+  "weather_title": {
+    "message": "Weather"
+  },
+  "weather_refresh": {
+    "message": "Refresh"
+  },
+  "weather_close": {
+    "message": "Close"
+  },
+  "weather_waiting": {
+    "message": "Waiting for location"
+  },
+  "weather_widget_title": {
+    "message": "Show weather details"
+  },
+  "weather_widget_aria": {
+    "message": "Show weather details"
+  },
+  "weather_feels_like": {
+    "message": "Feels like"
+  },
+  "weather_humidity": {
+    "message": "Humidity"
+  },
+  "weather_wind": {
+    "message": "Wind"
+  },
+  "weather_precipitation": {
+    "message": "Precipitation"
+  },
+  "taskbar_aria": {
+    "message": "Taskbar"
+  },
+  "todo_widget": {
+    "message": "To-do"
+  },
+  "todo_panel_aria": {
+    "message": "To-do list"
+  },
+  "todo_tabs_aria": {
+    "message": "Task status"
+  },
+  "todo_active_tab": {
+    "message": "To-do"
+  },
+  "todo_completed_tab": {
+    "message": "Completed"
+  },
+  "todo_collapse_aria": {
+    "message": "Collapse list"
+  },
+  "todo_add_aria": {
+    "message": "Add task"
+  },
+  "todo_input_placeholder": {
+    "message": "Add a task..."
+  },
+  "todo_input_aria": {
+    "message": "New task"
+  },
+  "calculator_widget": {
+    "message": "Calculator"
+  },
+  "calculator_panel_aria": {
+    "message": "Calculator"
+  },
+  "calculator_title": {
+    "message": "Calculator"
+  },
+  "calculator_close": {
+    "message": "Close"
+  },
+  "calculator_clear_aria": {
+    "message": "Clear"
+  },
+  "calculator_backspace_aria": {
+    "message": "Delete last digit"
+  },
+  "calculator_divide_aria": {
+    "message": "Divide"
+  },
+  "calculator_multiply_aria": {
+    "message": "Multiply"
+  },
+  "calculator_subtract_aria": {
+    "message": "Subtract"
+  },
+  "calculator_add_aria": {
+    "message": "Add"
+  },
+  "calculator_equals_aria": {
+    "message": "Calculate result"
+  },
+  "calculator_decimal_aria": {
+    "message": "Decimal point"
+  },
+  "customize_button_aria": {
+    "message": "Customize"
+  },
+  "pin_button_title": {
+    "message": "Pin URL"
+  },
+  "todo_empty_completed": {
+    "message": "No completed tasks."
+  },
+  "todo_empty_active": {
+    "message": "Add a task"
+  },
+  "todo_move_to_active": {
+    "message": "Move task back to to-do"
+  },
+  "todo_mark_complete": {
+    "message": "Mark task as complete"
+  },
+  "todo_delete": {
+    "message": "Delete task"
+  },
+  "calculator_error": {
+    "message": "Error"
+  },
+  "calculator_invalid_operation": {
+    "message": "Invalid operation"
+  },
+  "calculator_invalid_number": {
+    "message": "Invalid number"
+  },
+  "calculator_division_zero": {
+    "message": "Cannot divide by zero"
+  },
+  "weather_clear": {
+    "message": "Clear"
+  },
+  "weather_mostly_clear": {
+    "message": "Mostly clear"
+  },
+  "weather_partly_cloudy": {
+    "message": "Partly cloudy"
+  },
+  "weather_cloudy": {
+    "message": "Cloudy"
+  },
+  "weather_fog": {
+    "message": "Foggy"
+  },
+  "weather_drizzle": {
+    "message": "Drizzling"
+  },
+  "weather_rain": {
+    "message": "Rainy"
+  },
+  "weather_snow": {
+    "message": "Snowy"
+  },
+  "weather_storm": {
+    "message": "Stormy"
+  },
+  "weather_fallback": {
+    "message": "Weather"
+  },
+  "weather_location_unsupported": {
+    "message": "Location is not supported"
+  },
+  "weather_location_searching": {
+    "message": "Looking up location"
+  },
+  "weather_location_waiting": {
+    "message": "Shown after the location is available"
+  },
+  "weather_received": {
+    "message": "Weather received"
+  },
+  "weather_unavailable": {
+    "message": "Weather unavailable"
+  },
+  "weather_failed": {
+    "message": "Could not retrieve weather data"
+  },
+  "weather_location_permission": {
+    "message": "Location permission is required"
+  },
+  "weather_location_failed": {
+    "message": "Could not get your location"
+  },
+  "shortcut_name_prompt": {
+    "message": "Shortcut name:"
+  },
+  "shortcut_url_prompt": {
+    "message": "Shortcut URL:"
+  },
+  "invalid_url": {
+    "message": "Enter a valid URL"
+  },
+  "duplicate_url": {
+    "message": "This URL is already a shortcut"
+  },
+  "shortcut_already_added": {
+    "message": "Already pinned"
+  },
+  "wallpaper_select_failed": {
+    "message": "Could not select the wallpaper."
+  },
+  "wallpaper_file_type_error": {
+    "message": "Choose a PNG or JPG image."
+  },
+  "wallpaper_save_failed": {
+    "message": "Could not save the wallpaper."
+  },
+  "wallpaper_delete_failed": {
+    "message": "Could not remove the wallpaper."
+  },
+  "power_closing": {
+    "message": "Closing the browser…"
+  },
+  "power_close_blocked": {
+    "message": "The browser did not allow this tab to close automatically."
+  },
+  "power_done": {
+    "message": "Done"
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "extension_name": {
+    "message": "የእርስዎን የanchroOS"
+  },
+  "extension_description": {
+    "message": "አሳሽ እንደ ኦፐሬቲንግ ሲስተም ያድርጉት"
+  },
+  "app_search_placeholder": {
+    "message": "ይፈልጉ ወይም URL ያስገቡ"
+  },
+  "app_search_aria": {
+    "message": "ፍለጋ"
+  },
+  "app_search_button": {
+    "message": "ይፈልጉ"
+  },
+  "customize_title": {
+    "message": "ግላዊነት ያላብሱት"
+  },
+  "customize_close": {
+    "message": "የግላዊነት ማላበሻ ፓነልን ይዝጉ"
+  },
+  "wallpaper_label": {
+    "message": "የግድግዳ ወረቀት"
+  },
+  "wallpaper_gallery_aria": {
+    "message": "የግድግዳ ወረቀት ጋለሪ"
+  },
+  "wallpaper_add_aria": {
+    "message": "የግድግዳ ወረቀት ያክሉ"
+  },
+  "wallpaper_add": {
+    "message": "ምስል ያክሉ"
+  },
+  "wallpaper_default": {
+    "message": "ዋና የግድግዳ ወረቀት"
+  },
+  "wallpaper_uploaded": {
+    "message": "የተጫነ የግድግዳ ወረቀት"
+  },
+  "wallpaper_hint": {
+    "message": "የተጨመረውን የግድግዳ ወረቀት ለመምረጥ ሳጥኑን ጠቅ ያድርጉ፣ ለመሰረዝ ደግሞ በቀኝ ጠቅ ያድርጉ።"
+  },
+  "wallpaper_delete": {
+    "message": "ይሰርዙ"
+  },
+  "theme_label": {
+    "message": "ጭብጥ"
+  },
+  "theme_group_aria": {
+    "message": "የጭብጥ ምርጫ"
+  },
+  "theme_black": {
+    "message": "ጥቁር"
+  },
+  "theme_white": {
+    "message": "ነጭ"
+  },
+  "theme_purple": {
+    "message": "ሐምራዊ"
+  },
+  "theme_pink": {
+    "message": "ሮዝ"
+  },
+  "theme_blue": {
+    "message": "ሰማያዊ"
+  },
+  "shortcut_edit_name": {
+    "message": "ስምን ያርትዑ"
+  },
+  "shortcut_edit_url": {
+    "message": "URLን ያርትዑ"
+  },
+  "shortcut_remove": {
+    "message": "አቋራጭን ያስወግዱ"
+  },
+  "power_dialog_title": {
+    "message": "አሳሹን መዝጋት ይፈልጋሉ?"
+  },
+  "power_message_try": {
+    "message": "አሳሹን ዝጋ"
+  },
+  "action_cancel": {
+    "message": "ተው"
+  },
+  "action_close": {
+    "message": "ዝጋ"
+  },
+  "action_add": {
+    "message": "አክል"
+  },
+  "pin_dialog_title": {
+    "message": "አዲስ አቋራጭ"
+  },
+  "pin_title_label": {
+    "message": "ርዕስ"
+  },
+  "pin_title_placeholder": {
+    "message": "ርዕስ ይጻፉ"
+  },
+  "pin_url_label": {
+    "message": "አድራሻ"
+  },
+  "pin_url_placeholder": {
+    "message": "አድራሻ ይጻፉ ወይም ይለጥፉ"
+  },
+  "pin_custom_image": {
+    "message": "ልዩ ምስል ይጠቀሙ"
+  },
+  "weather_panel_aria": {
+    "message": "የአየር ሁኔታ ዝርዝሮች"
+  },
+  "weather_title": {
+    "message": "የአየር ሁኔታ"
+  },
+  "weather_refresh": {
+    "message": "ያድሱ"
+  },
+  "weather_close": {
+    "message": "ይዝጉ"
+  },
+  "weather_waiting": {
+    "message": "አካባቢ እየተጠበቀ ነው"
+  },
+  "weather_widget_title": {
+    "message": "የአየር ሁኔታ ዝርዝሮችን ያሳዩ"
+  },
+  "weather_widget_aria": {
+    "message": "የአየር ሁኔታ ዝርዝሮችን ያሳዩ"
+  },
+  "weather_feels_like": {
+    "message": "የሚሰማው"
+  },
+  "weather_humidity": {
+    "message": "እርጥበት"
+  },
+  "weather_wind": {
+    "message": "ነፋስ"
+  },
+  "weather_precipitation": {
+    "message": "ዝናብ"
+  },
+  "taskbar_aria": {
+    "message": "የሥራ አሞሌ"
+  },
+  "todo_widget": {
+    "message": "የሚደረጉ ነገሮች"
+  },
+  "todo_panel_aria": {
+    "message": "የሚደረጉ ነገሮች ዝርዝር"
+  },
+  "todo_tabs_aria": {
+    "message": "የተግባር ሁኔታ"
+  },
+  "todo_active_tab": {
+    "message": "የሚደረጉ ነገሮች"
+  },
+  "todo_completed_tab": {
+    "message": "ተጠናቅቋል"
+  },
+  "todo_collapse_aria": {
+    "message": "ዝርዝሩን ዝጋ"
+  },
+  "todo_add_aria": {
+    "message": "ተግባር አክል"
+  },
+  "todo_input_placeholder": {
+    "message": "የሚደረግ ነገር አክል..."
+  },
+  "todo_input_aria": {
+    "message": "አዲስ ተግባር"
+  },
+  "calculator_widget": {
+    "message": "ሂሳብ"
+  },
+  "calculator_panel_aria": {
+    "message": "ካልኩሌተር"
+  },
+  "calculator_title": {
+    "message": "ካልኩሌተር"
+  },
+  "calculator_close": {
+    "message": "ዝጋ"
+  },
+  "calculator_clear_aria": {
+    "message": "አጽዳ"
+  },
+  "calculator_backspace_aria": {
+    "message": "የመጨረሻውን አሃዝ አስወግድ"
+  },
+  "calculator_divide_aria": {
+    "message": "መከፋፈል"
+  },
+  "calculator_multiply_aria": {
+    "message": "ማባዛት"
+  },
+  "calculator_subtract_aria": {
+    "message": "መቀነስ"
+  },
+  "calculator_add_aria": {
+    "message": "መደመር"
+  },
+  "calculator_equals_aria": {
+    "message": "ውጤቱን ማስላት"
+  },
+  "calculator_decimal_aria": {
+    "message": "አስርዮሽ መለያ"
+  },
+  "customize_button_aria": {
+    "message": "ግላዊ ማድረግ"
+  },
+  "pin_button_title": {
+    "message": "ዩአርኤልን ማስተካከል"
+  },
+  "todo_empty_completed": {
+    "message": "የተጠናቀቁ ተግባራት የሉም።"
+  },
+  "todo_empty_active": {
+    "message": "ተግባር ያስገቡ"
+  },
+  "todo_move_to_active": {
+    "message": "ተግባሩን ወደ የሚከናወኑ ተግባራት ያንتقሉ"
+  },
+  "todo_mark_complete": {
+    "message": "ተግባሩን እንደተጠናቀቀ ምልክት ያድርጉበት"
+  },
+  "todo_delete": {
+    "message": "ተግባሩን ይሰርዙ"
+  },
+  "calculator_error": {
+    "message": "ስህተት"
+  },
+  "calculator_invalid_operation": {
+    "message": "ልክ ያልሆነ ሂደት"
+  },
+  "calculator_invalid_number": {
+    "message": "ልክ ያልሆነ ቁጥር"
+  },
+  "calculator_division_zero": {
+    "message": "በዜሮ ሊከፈል አይችልም"
+  },
+  "weather_clear": {
+    "message": "ግልጽ"
+  },
+  "weather_mostly_clear": {
+    "message": "ትንሽ ደመናማ"
+  },
+  "weather_partly_cloudy": {
+    "message": "በከፊል ደመናማ"
+  },
+  "weather_cloudy": {
+    "message": "ደመናማ"
+  },
+  "weather_fog": {
+    "message": "ጭጋጋማ"
+  },
+  "weather_drizzle": {
+    "message": "ዝናብ እየጣለ ነው"
+  },
+  "weather_rain": {
+    "message": "ዝናባማ"
+  },
+  "weather_snow": {
+    "message": "በረዷማ"
+  },
+  "weather_storm": {
+    "message": "አውሎ ነፋስ ያለበት"
+  },
+  "weather_fallback": {
+    "message": "የአየር ሁኔታ"
+  },
+  "weather_location_unsupported": {
+    "message": "አካባቢው አይደገፍም"
+  },
+  "weather_location_searching": {
+    "message": "ቦታ እየተፈለገ ነው"
+  },
+  "weather_location_waiting": {
+    "message": "ቦታው ከተገኘ በኋላ የሚታየው"
+  },
+  "weather_received": {
+    "message": "የአየር ሁኔታ ተገኝቷል"
+  },
+  "weather_unavailable": {
+    "message": "የአየር ሁኔታ አልተገኘም"
+  },
+  "weather_failed": {
+    "message": "የአየር ሁኔታ ውሂብ አልተገኘም"
+  },
+  "weather_location_permission": {
+    "message": "የቦታ ፈቃድ ያስፈልጋል"
+  },
+  "weather_location_failed": {
+    "message": "ቦታ አልተገኘም"
+  },
+  "shortcut_name_prompt": {
+    "message": "የአቋራጭ ስም፦"
+  },
+  "shortcut_url_prompt": {
+    "message": "የአቋራጭ URL፦"
+  },
+  "invalid_url": {
+    "message": "ትክክለኛ URL ያስገቡ"
+  },
+  "duplicate_url": {
+    "message": "ይህ URL ቀድሞውኑ እንደ አቋራጭ ታክሏል"
+  },
+  "shortcut_already_added": {
+    "message": "ቀድሞውኑ ተጣብቋል"
+  },
+  "wallpaper_select_failed": {
+    "message": "የግድግዳ ወረቀት መመረጥ አልቻለም።"
+  },
+  "wallpaper_file_type_error": {
+    "message": "እባክዎ በPNG ወይም በJPG ቅርጸት ምስል ይምረጡ።"
+  },
+  "wallpaper_save_failed": {
+    "message": "የግድግዳ ወረቀቱ ሊቀመጥ አልቻለም።"
+  },
+  "wallpaper_delete_failed": {
+    "message": "የግድግዳ ወረቀቱ ሊወገድ አልቻለም።"
+  },
+  "power_closing": {
+    "message": "አሳሹ እየተዘጋ ነው…"
+  },
+  "power_close_blocked": {
+    "message": "አሳሹ ይህንን ትር በራስ-ሰር እንዲዘጋ አልፈቀደም።"
+  },
+  "power_done": {
+    "message": "እሺ"
+  }
+}
