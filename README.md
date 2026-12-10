@@ -15,6 +15,11 @@ It combines search, desktop shortcuts, a taskbar, weather, a task list, a calcul
 - **Customization:** Choose between five themes and upload PNG or JPG wallpapers.
 - **Localization:** English, Spanish, French, and Turkish interface translations.
 
+  ##Localization
+  
+-multiple interface translations.
+
+
 ## Installation for Chrome / Edge / Chromium-based browsers
 
 1. download this repository.
@@ -70,3 +75,6 @@ Contributions are welcome:
 3. Keep changes small and focused.
 4. Test the extension as an unpacked add-on.
 5. Open a pull request with a clear description and screenshots when relevant.
+
+**Beta
+its a new project, Please report bugs or translation errors.
