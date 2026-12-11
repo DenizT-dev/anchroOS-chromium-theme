@@ -22,12 +22,13 @@ It combines search, desktop shortcuts, a taskbar, weather, a task list, a calcul
 
 ## Installation for Chrome / Edge / Chromium-based browsers
 
-1. download this repository.
-2. Open `chrome://extensions` or `edge://extensions`.
-3. Enable **Developer mode**.
-4. Select **Load unpacked**.
-5. Choose the `anchroOS` project folder.
-6. Open a new tab to launch anchroOS.
+1. Download this repository.
+2. Extract the .zip file.
+3. Open `chrome://extensions` or `edge://extensions`.
+4. Enable **Developer mode**.
+5. Select **Load unpacked**.
+6. Choose the `anchroOS` project folder.
+7. Open a new tab to launch anchroOS.
 
 ## Usage
 
